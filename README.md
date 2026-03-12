@@ -1,4 +1,4 @@
-# 🌐 Webserver with Database using Docker
+# 🌐 Web-Application with Database using Docker
 
 A complete **containerized full-stack web application** that includes:
 
@@ -57,7 +57,8 @@ project/
 │   └── Dockerfile
 │
 ├── db/
-│
+│   └── init.sql
+|
 ├── docker-compose.yml
 └── .gitignore
 
@@ -128,8 +129,8 @@ Default port:
 ## 1️⃣ Clone the Repository
 
 ```bash
-git clone <your-repo-link>
-cd Video-Editing-App
+git clone https://github.com/The-Quiet-1/Web-and-DB-Containerization-using-docker/
+cd Web-and-DB-Containerization-using-docker
 ````
 
 ---
@@ -198,6 +199,11 @@ psql -U postgres -d video_booking
 
 ```sql
 \dt
+```
+### View Table Records
+
+```sql
+SELECT * FROM bookings;
 ```
 
 ---
@@ -299,7 +305,5 @@ This project is open-source and available for learning and modification.
 # ✨ Author
 
 Made with Docker, Node.js, and Nginx.
-
-```
 
 
