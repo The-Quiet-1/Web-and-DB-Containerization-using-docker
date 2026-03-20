@@ -45,6 +45,16 @@ app.get("/api/bookings", async (req, res) => {
   }
 });
 
+process.on('SIGINT', () => {
+  console.log('Gracefully shutting down...');
+  process.exit(0);
+});
+
+process.on('SIGTERM', () => {
+  console.log('Container stopping...');
+  process.exit(0);
+});
+
 // ---------------------------------------------------
 
 app.listen(3000, () => {

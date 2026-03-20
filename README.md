@@ -1,9 +1,10 @@
-# 🌐 Web-Application with Database using Docker
+
+# 🚀  Production-Ready DevOps Project 🌐 
 
 A complete **containerized full-stack web application** that includes:
 
 - **Frontend** served by **Nginx**
-- **Backend** built using **Node.js (Express)**
+- **Backend** built using **Node.js (Express) + PM2**
 - **PostgreSQL Database**
 - **Docker Compose** to orchestrate all services
 
@@ -24,9 +25,15 @@ This project demonstrates a **multi-service containerized architecture** where e
 
 **Backend**
 - Built using **Node.js + Express**
+- Managed using **PM2 (pm2-runtime)**
 - Provides API endpoints
 - Connects to PostgreSQL database
 - Runs on port **3000**
+
+👉 PM2 is used for:
+- Auto restart on crash
+- Faster shutdown
+- Process monitoring 
 
 **Database**
 - **PostgreSQL**
@@ -39,11 +46,29 @@ This project demonstrates a **multi-service containerized architecture** where e
 
 ---
 
+# ⚙️ PM2 Setup
+
+The backend uses **PM2 with `pm2-runtime` inside Docker**.
+
+👉 Use the following command in your **backend/Dockerfile.**
+
+```Dockerfile
+CMD ["pm2-runtime", "ecosystem.config.js"]
+```
+
+PM2 in Docker ensures:
+
+* Graceful shutdown
+* Process reliability
+* Better production control (PM2)
+
+
+---
+
 # 📁 Project Structure
 
 ```
-
-project/
+Video-Edit-Booking-App/
 │
 ├── frontend/
 │   ├── index.html
@@ -54,14 +79,15 @@ project/
 ├── backend/
 │   ├── server.js
 │   ├── package.json
+│   ├── ecosystem.config.js   
 │   └── Dockerfile
 │
 ├── db/
 │   └── init.sql
 |
 ├── docker-compose.yml
+├── .env              #(not pushed)
 └── .gitignore
-
 ```
 
 ---
@@ -74,53 +100,48 @@ Located inside the **frontend/** folder.
 
 Responsibilities:
 
-- Serves static files (`HTML`, `CSS`, `JS`)
-- Handles browser requests
-- Proxies API calls to backend
+* Serves static files (`HTML`, `CSS`, `JS`)
+* Handles browser requests
+* Proxies API calls to backend
 
 Example proxy configuration:
 
 ```
-
 /api → backend container
-
 ```
 
 ---
 
-## Backend (Node.js + Express)
+## Backend (Node.js + Express + PM2)
 
 The backend:
 
-- Handles API requests
-- Communicates with PostgreSQL
-- Runs inside its own Docker container
-- Exposes port **3000**
+* Handles API requests
+* Communicates with PostgreSQL
+* Runs inside its own Docker container
+* Managed by PM2
+* Exposes port **3000**
 
 Example API endpoint:
 
 ```
-
 POST /api/bookings
 GET  /api/bookings
-
 ```
 
 ---
 
 ## PostgreSQL Database
 
-- Runs inside its own Docker container
-- Stores application data
-- Accessible internally by the backend container
+* Runs inside its own Docker container
+* Stores application data
+* Accessible internally by the backend container
 
 Default port:
 
 ```
-
 5432
-
-````
+```
 
 ---
 
@@ -129,13 +150,31 @@ Default port:
 ## 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/The-Quiet-1/Web-and-DB-Containerization-using-docker/
-cd Web-and-DB-Containerization-using-docker
+git clone https://github.com/The-Quiet-1/Video-Edit-Booking-App.git
+cd Video-Edit-Booking-App
+```
+----
+# 🔐 Environment Variables
+
+This project uses a `.env` file to manage sensitive data securely.
+
+### Create `.env` file:
+
+```env
+DB_HOST=db
+DB_USER=postgres
+DB_PASSWORD=password123
+DB_NAME=video_booking
+DB_PORT=5432
+
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=password123
+POSTGRES_DB=video_booking
 ````
 
 ---
 
-## 2️⃣ Build and Start Containers
+## 3️⃣ Build and Start Containers
 
 ```bash
 docker compose up --build -d
@@ -143,56 +182,56 @@ docker compose up --build -d
 
 ---
 
-## 3️⃣ Verify Running Containers
+## 4️⃣ Verify Running Containers
 
 ```bash
 docker ps
 ```
 
-You should see containers similar to:
+---
 
-* `video-editing-frontend` (Frontend)
-* `video-editing-backend` (Backend)
-* `video-editing-db` (Database)
+## 5️⃣ Open the Application
+
+```
+http://EC2-Public-IP
+```
 
 ---
 
-## 4️⃣ Open the Application
+# 🧪 PM2 Commands
 
-Open your browser and go to:
+Check PM2 inside container:
 
+```bash
+docker exec -it video-editing-backend pm2 list
 ```
-http://EC2-Public-IP 
+
+View logs:
+
+```bash
+docker exec -it video-editing-backend pm2 logs
 ```
 
-The frontend is served by **Nginx on port 80**.
+Monitor:
+
+```bash
+docker exec -it video-editing-backend pm2 monit
+```
 
 ---
 
 # 🗄️ PostgreSQL Database Access
-
-### List running containers
-
-```bash
-docker ps
-```
-
----
-
 ### Enter database container
 
 ```bash
 docker exec -it video-editing-db bash
 ```
 
----
-
 ### Login to PostgreSQL
 
 ```bash
 psql -U postgres -d video_booking
 ```
-
 ---
 
 ### Show tables
@@ -213,8 +252,6 @@ SELECT * FROM bookings;
 ```
 \q
 ```
-
----
 
 ### Exit container
 
@@ -248,36 +285,10 @@ docker compose up -d
 docker compose down
 ```
 
-### Remove containers and volumes
-
-```bash
-docker compose down -v
-```
-
-### Rebuild containers
-
-```bash
-docker compose up --build
-```
-
-### View logs
+### Logs
 
 ```bash
 docker compose logs -f
-```
-
-### View logs for specific service
-
-```bash
-docker compose logs -f backend
-docker compose logs -f frontend
-docker compose logs -f db
-```
-
-### Access backend container
-
-```bash
-docker exec -it video-editing-web sh
 ```
 
 ---
@@ -290,6 +301,7 @@ docker exec -it video-editing-web sh
 * Nginx
 * Node.js
 * Express.js
+* PM2
 * PostgreSQL
 * Docker
 * Docker Compose
@@ -304,6 +316,6 @@ This project is open-source and available for learning and modification.
 
 # ✨ Author
 
-Made with Docker, Node.js, and Nginx.
+Made with Docker, Node.js, Nginx, and PM2.
 
 
